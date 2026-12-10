@@ -17,6 +17,11 @@ This repository is a real GitHub fork of `shadcn-ui/ui`. At the 8 November 2026 
 
 This fork does not publish `@ryanwhois/interface-system` and should not publish shadcn's upstream npm packages under their original names.
 
+The [fork-owned registry](registry/ryanwhois/README.md) keeps original,
+project-neutral registry items and their static distributions separate from
+upstream registry source. Adopt these items through an exact reviewed
+revision. Keep product compositions, branding and project data in consumers.
+
 ## Safe Upstream Sync
 
 From a clean checkout of this fork:
