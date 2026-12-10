@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ryanwhois",
+  "homepage": "https://github.com/ryanwhois/ui/tree/main/registry/ryanwhois",
+  "items": [
+    {
+      "name": "stage-list",
+      "type": "registry:ui",
+      "title": "Stage List",
+      "description": "A compact, keyboard-operable list for inspecting workflow stages and their dependencies.",
+      "files": [
+        {
+          "path": "ui/stage-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# Ryanwhois Registry
+
+This source registry holds small, project-neutral React components that use
+shadcn’s semantic theme classes. It builds independently of the mirrored
+upstream registry. The checked-in `r/` directory is the installable distribution.
+Stage List was introduced against shadcn upstream merge base `2d3f1cd436b18ea12f24130de4df781355925b08`.
+
+## Stage List
+
+Use Stage List alongside a workflow diagram or independently when the user
+needs a compact inspection view. Supply ordered stages with readable status
+text and optional dependency labels. Selection is controlled by the consumer.
+Tab moves through the stage buttons. Enter and Space select the focused stage.
+The current stage exposes `aria-current="step"` and dependencies remain readable
+as a list. A selection does not execute workflow actions.
+
+From a shadcn React and Tailwind 4 project, pin the registry to a reviewed fork
+commit. Replace `<revision>` with the full commit SHA that contains this directory.
+
+```powershell
+pnpm dlx shadcn@4.24.1 registry add '@ryanwhois=https://raw.githubusercontent.com/ryanwhois/ui/<revision>/registry/ryanwhois/r/{name}.json'
+pnpm dlx shadcn@4.24.1 view @ryanwhois/stage-list
+pnpm dlx shadcn@4.24.1 add @ryanwhois/stage-list --dry-run
+pnpm dlx shadcn@4.24.1 add @ryanwhois/stage-list
+```
+
+In an npm consumer, replace `pnpm dlx` with `npx`. The item uses only React,
+the consumer’s `cn` helper and Tailwind’s semantic theme classes. It supports
+Radix and Base UI shadcn projects and adds no dependency.
+
+```tsx
+"use client"
+
+import * as React from "react"
+
+import { StageList } from "@/components/ui/stage-list"
+
+const items = [
+  { id: "prepare", label: "Prepare", status: "Complete" },
+  {
+    id: "review",
+    label: "Review",
+    status: "Ready",
+    dependencies: [{ id: "prepare", label: "Prepare" }],
+  },
+]
+
+export function StagePicker() {
+  const [selectedId, setSelectedId] = React.useState("prepare")
+
+  return (
+    <StageList
+      aria-label="Workflow stages"
+      items={items}
+      selectedId={selectedId}
+      onSelect={setSelectedId}
+    />
+  )
+}
+```
+
+Use display text or noninteractive markup for `label` and `status`.
+Give stage and dependency rows stable IDs. Handle empty inputs, stage
+descriptions, graph data and the detail panel in the consumer.
+
+## Build And Verify
+
+Run from this directory using the fork’s package runner.
+
+```powershell
+pnpm dlx shadcn@4.24.1 build registry.json --output r
+```
+
+Review changes to the component and the generated artifacts together. In a
+fresh shadcn consumer, verify import paths, the production build, keyboard
+selection, retained focus, visible status without colour, dependency labels
+and wrapping for long labels on a narrow viewport. Use a commit-pinned raw
+URL to install the reviewed distribution. The upstream monorepo’s deploy and
+release workflows are independent of this registry.
+
+[shadcn static registries](https://ui.shadcn.com/docs/registry/getting-started),
+[Registry item reference](https://ui.shadcn.com/docs/registry/registry-item-json)
