@@ -14,6 +14,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "preference-fields",
+      "type": "registry:ui",
+      "title": "Preference Fields",
+      "description": "A controlled fieldset of labelled native choices with keyboard navigation and per-field disabled states.",
+      "files": [
+        {
+          "path": "ui/preference-fields.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

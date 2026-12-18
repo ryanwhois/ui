@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "stage-list": {
+      "version": "1.0.0",
+      "file": "ui/stage-list.tsx",
+      "sha256": "6509a43e54cd68532a86c8d0565ebc8e7429ba534f7340a7438a192ef04e3ac7"
+    },
+    "preference-fields": {
+      "version": "1.0.0",
+      "file": "ui/preference-fields.tsx",
+      "sha256": "bb8a632db53992dd8fbae634825ae45215bb877235d1ffd957e9c693fb9c3b3d"
+    }
+  }
+}
