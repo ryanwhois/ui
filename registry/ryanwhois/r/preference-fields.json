@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preference-fields",
+  "title": "Preference Fields",
+  "description": "A controlled fieldset of labelled native choices with keyboard navigation and per-field disabled states.",
+  "files": [
+    {
+      "path": "ui/preference-fields.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport type PreferenceField = {\n  id: string\n  label: string\n  value: string\n  options: readonly { value: string; label: string }[]\n  disabled?: boolean\n}\n\nexport type PreferenceFieldsProps = {\n  legend: string\n  fields: readonly PreferenceField[]\n  onChange: (id: string, value: string) => void\n  className?: string\n  disabled?: boolean\n}\n\n/** A controlled, labelled group of native choices. The host owns persistence. */\nexport function PreferenceFields({\n  legend,\n  fields,\n  onChange,\n  className,\n  disabled,\n}: PreferenceFieldsProps) {\n  const prefix = React.useId()\n  return (\n    <fieldset className={className} disabled={disabled}>\n      <legend>{legend}</legend>\n      {fields.map((field) => {\n        const id = prefix + \"-\" + field.id\n        return (\n          <label key={field.id} htmlFor={id}>\n            <span>{field.label}</span>\n            <select\n              id={id}\n              value={field.value}\n              disabled={field.disabled}\n              onChange={(event) => onChange(field.id, event.currentTarget.value)}\n            >\n              {field.options.map((option) => (\n                <option key={option.value} value={option.value}>\n                  {option.label}\n                </option>\n              ))}\n            </select>\n          </label>\n        )\n      })}\n    </fieldset>\n  )\n}\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -63,13 +63,40 @@ Use display text or noninteractive markup for `label` and `status`.
 Give stage and dependency rows stable IDs. Handle empty inputs, stage
 descriptions, graph data and the detail panel in the consumer.
 
+## Preference Fields
+
+Version 1.0.0 adds `@ryanwhois/preference-fields` to the same pinned registry.
+It uses only React. Group related choices under a visible legend and give each
+field a stable, unique ID. Each option has a string value and readable label.
+The host supplies the selected values, updates them in `onChange(id, value)`
+and owns any persistence. Native selects retain arrow-key navigation. Disable
+a field or the entire group while a change is pending. Apply the host's
+semantic CSS through the fieldset's `className`.
+
+```tsx
+<PreferenceFields
+  legend="Display"
+  fields={[{ id: "mode", label: "Mode", value: mode, options: [
+    { value: "light", label: "Light" }, { value: "dark", label: "Dark" },
+  ] }]}
+  onChange={(_, value) => setMode(value)}
+/>
+```
+
+The item targets the same upstream base as Stage List. The existing item and
+the upstream registry are unchanged. Compare the shipped source and SHA-256
+against `versions.json` before updating a consumer.
+
 ## Build And Verify
 
 Run from this directory using the fork’s package runner.
 
 ```powershell
 pnpm dlx shadcn@4.24.1 build registry.json --output r
+node verify.mjs
 ```
+
+For an update, increment the changed item’s semantic version and refresh its LF-normalized source hash. Run `node verify.mjs <previous-full-sha>` against a revision that includes the version register. The check rejects an unchanged version for modified source.
 
 Review changes to the component and the generated artifacts together. In a
 fresh shadcn consumer, verify import paths, the production build, keyboard
