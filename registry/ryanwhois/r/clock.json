@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clock",
+  "title": "Clock",
+  "description": "A timezone-aware date and minute display for a native time element with visibility-aware updates.",
+  "files": [
+    {
+      "path": "lib/clock.ts",
+      "content": "export interface ClockOptions {\n  locale?: string\n  timeZone?: string\n}\n\n/** Render a locale-aware clock without repeatedly announcing time changes. */\nexport function bindClock(time: HTMLTimeElement, options: ClockOptions = {}) {\n  const { locale, timeZone } = options\n  const date = new Intl.DateTimeFormat(locale, {\n    weekday: \"short\",\n    day: \"numeric\",\n    month: \"short\",\n    year: \"numeric\",\n    timeZone,\n  })\n  const clock = new Intl.DateTimeFormat(locale, {\n    hour: \"2-digit\",\n    minute: \"2-digit\",\n    hourCycle: \"h23\",\n    timeZone,\n  })\n  const doc = time.ownerDocument\n  const day = doc.createElement(\"span\")\n  const hour = doc.createElement(\"span\")\n  day.dataset.slot = \"clock-date\"\n  hour.dataset.slot = \"clock-time\"\n  time.replaceChildren(day, \" \", hour)\n  time.title = date.resolvedOptions().timeZone\n  let timer: ReturnType<typeof setTimeout> | undefined\n  function update() {\n    clearTimeout(timer)\n    const now = new Date()\n    day.textContent = date.format(now)\n    hour.textContent = clock.format(now)\n    time.dateTime = now.toISOString()\n    if (!doc.hidden) timer = setTimeout(update, 60000 - (now.getTime() % 60000))\n  }\n  update()\n  doc.addEventListener(\"visibilitychange\", update)\n  return () => {\n    clearTimeout(timer)\n    doc.removeEventListener(\"visibilitychange\", update)\n  }\n}\r\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

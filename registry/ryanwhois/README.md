@@ -87,6 +87,26 @@ The item targets the same upstream base as Stage List. The existing item and
 the upstream registry are unchanged. Compare the shipped source and SHA-256
 against `versions.json` before updating a consumer.
 
+## Clock
+
+The `@ryanwhois/clock` registry library attaches a locale-aware date and
+24-hour clock to an existing HTML time element. It has no styling or React
+dependency. Hosts choose their own locale and IANA time zone, or omit both to
+use the browser defaults. The clock aligns updates to minute boundaries,
+restarts when a page becomes visible and never creates a live region. Call
+the returned cleanup function when removing the clock.
+
+```ts
+import { bindClock } from "@/lib/clock"
+
+const stop = bindClock(timeElement, { locale: "en-GB", timeZone: "UTC" })
+stop()
+```
+
+This is an additive library item on the same upstream base as Stage List.
+Run `node --experimental-strip-types --test clock.test.mjs` with Node 22.13+
+for midnight, visibility, invalid-zone and cleanup checks.
+
 ## Build And Verify
 
 Run from this directory using the fork’s package runner.
