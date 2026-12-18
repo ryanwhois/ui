@@ -26,6 +26,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "clock",
+      "type": "registry:lib",
+      "title": "Clock",
+      "description": "A timezone-aware date and minute display for a native time element with visibility-aware updates.",
+      "files": [
+        {
+          "path": "lib/clock.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }
