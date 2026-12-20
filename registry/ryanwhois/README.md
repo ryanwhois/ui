@@ -127,3 +127,18 @@ release workflows are independent of this registry.
 
 [shadcn static registries](https://ui.shadcn.com/docs/registry/getting-started),
 [Registry item reference](https://ui.shadcn.com/docs/registry/registry-item-json)
+
+## Mode Button
+
+`@ryanwhois/mode-button` 1.0.0 is a React-only toolbar action for a
+host-controlled binary mode. Keep the label stable, supply short localized
+status strings if needed and style the control through className. Space or
+Enter requests a change. The visible status and aria-pressed reflect the
+host value while the host handles persistence. Use disabled while pending.
+
+```tsx
+<ModeButton label="Preview" enabled={preview} onChange={setPreview} />
+```
+
+This additive item targets the same upstream base as Stage List. No
+upstream or existing registry item changes are required.

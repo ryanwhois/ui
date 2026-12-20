@@ -38,6 +38,18 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "mode-button",
+      "type": "registry:ui",
+      "title": "Mode Button",
+      "description": "A controlled toolbar action with a stable accessible name and visible on or off state.",
+      "files": [
+        {
+          "path": "ui/mode-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

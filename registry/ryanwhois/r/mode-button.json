@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mode-button",
+  "type": "registry:ui",
+  "title": "Mode Button",
+  "description": "A controlled toolbar action with a stable accessible name and visible on or off state.",
+  "files": [
+    {
+      "path": "ui/mode-button.tsx",
+      "content": "\"use client\"\n\nimport type { AriaAttributes } from \"react\"\n\nexport type ModeButtonProps = Pick<AriaAttributes, \"aria-controls\" | \"aria-label\"> & {\n  label: string\n  enabled: boolean\n  onChange: (enabled: boolean) => void\n  disabled?: boolean\n  className?: string\n  onLabel?: string\n  offLabel?: string\n}\n\n/** Controlled toolbar action with a stable accessible name and visible status. */\nexport function ModeButton({\n  label,\n  enabled,\n  onChange,\n  onLabel = \"On\",\n  offLabel = \"Off\",\n  ...props\n}: ModeButtonProps) {\n  return (\n    <button\n      {...props}\n      type=\"button\"\n      data-slot=\"mode-button\"\n      aria-pressed={enabled}\n      onClick={() => onChange(!enabled)}\n    >\n      {label} <span aria-hidden=\"true\">{enabled ? onLabel : offLabel}</span>\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}
