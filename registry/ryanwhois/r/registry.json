@@ -38,6 +38,18 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "inspection-canvas",
+      "type": "registry:lib",
+      "title": "Inspection Canvas",
+      "description": "Clipped selections, coordinate mapping, gap-aware line traces and high-contrast targets for a 2D canvas.",
+      "files": [
+        {
+          "path": "lib/inspection-canvas.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }
