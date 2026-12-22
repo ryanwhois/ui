@@ -1,0 +1,28 @@
+name: Personal registry
+
+on:
+  pull_request:
+    paths:
+      - "registry/ryanwhois/**"
+      - ".github/workflows/personal-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify installable artifacts and versions
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node registry/ryanwhois/verify.mjs "$BASE_SHA"
+      - name: Test catalogue and registry libraries
+        run: node --experimental-strip-types --test registry/ryanwhois/*.test.mjs

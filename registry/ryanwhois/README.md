@@ -5,6 +5,39 @@ shadcn’s semantic theme classes. It builds independently of the mirrored
 upstream registry. The checked-in `r/` directory is the installable distribution.
 Stage List was introduced against shadcn upstream merge base `2d3f1cd436b18ea12f24130de4df781355925b08`.
 
+## Find And Adopt An Item
+
+For applications using the shared design system, check the
+[Interface System](https://github.com/ryanwhois/interface-system) catalogue and
+installed package first. Prefer its packaged exports when the application
+already uses them. Use this registry when a project needs its own editable copy
+of a generic item.
+
+Run the catalogue command from a checkout of this fork. Use a reviewed full
+commit SHA that has already been pushed. The command reads the committed
+metadata and versions at that revision, so local edits cannot affect the
+result. It emits JSON with each item's title, purpose, registry type, version,
+source path, hash and pinned install URL.
+
+```powershell
+node registry/ryanwhois/catalog.mjs <revision>
+```
+
+In the pinned source tree, `registry.json` lists the items and `versions.json`
+contains versions and source hashes. These files are also readable directly
+without running a script. `registry:ui` items in this collection use React and
+semantic Tailwind 4 classes, with the consumer's shadcn setup. Check each
+`registry:lib` item's requirements before copying it into another runtime.
+For example, the Clock uses the browser DOM and can be consumed without React.
+
+Record the item name, revision, version and hash alongside any local edits.
+To upgrade, compare the two pinned catalogue entries and preview the new item
+with `shadcn add --dry-run` and `shadcn add --diff`. Review the changes to the
+copied files, merge consumer-specific edits and rerun the consumer's tests.
+When the same change would help other applications, propose it upstream with
+the usage conditions and a regression test. Keep domain behavior in the
+consumer.
+
 ## Stage List
 
 Use Stage List alongside a workflow diagram or independently when the user
