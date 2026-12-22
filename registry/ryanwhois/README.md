@@ -127,3 +127,15 @@ release workflows are independent of this registry.
 
 [shadcn static registries](https://ui.shadcn.com/docs/registry/getting-started),
 [Registry item reference](https://ui.shadcn.com/docs/registry/registry-item-json)
+
+## Inspection Canvas
+
+Install `@ryanwhois/inspection-canvas` from the pinned registry above. The library has no runtime dependencies. It adds bounds intersection, clipped reverse drags, coordinate projection, high-contrast reticles and gap-aware traces. The host supplies colours, accessible text equivalents and keyboard alternatives for any drag interaction. Coordinates are CSS pixels unless both input and output explicitly use another space. Apply device scaling once to the canvas context.
+
+```ts
+import { drawTarget, traceSignal } from "@/lib/inspection-canvas"
+traceSignal(ctx, [{x: 10, y: 3}, {x: 11, y: 6}, null, {x: 13, y: 7}], "#dbab61", 40)
+drawTarget(ctx, {x: 11, y: 6}, 8, "Brackets", "#ffffff")
+```
+
+Run `node --experimental-strip-types --test inspection-canvas.test.mjs` on Node 22.13+. The item uses the same upstream base as Stage List. Keep colour maps and application compositions downstream.

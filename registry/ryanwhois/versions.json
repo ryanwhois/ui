@@ -15,6 +15,11 @@
       "version": "1.0.0",
       "file": "lib/clock.ts",
       "sha256": "9e933f4544bf047082f965013272247a33c1bc001acc6668b8463c9642307ffa"
+    },
+    "inspection-canvas": {
+      "version": "1.0.0",
+      "file": "lib/inspection-canvas.ts",
+      "sha256": "8f9ff7f3b32b412edab5c857b639411ce5c86aff0f8efe2be325c73cd07e09dd"
     }
   }
 }
