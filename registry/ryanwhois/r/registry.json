@@ -38,6 +38,22 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "continuous-canvas",
+      "type": "registry:ui",
+      "title": "Continuous Canvas",
+      "description": "Explore related cards with semantic zoom, focus previews and four animated layouts.",
+      "files": [
+        {
+          "path": "ui/continuous-canvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/continuous-layout.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

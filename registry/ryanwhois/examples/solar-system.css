@@ -1,0 +1,28 @@
+.solar-system {
+  color-scheme: dark;
+  --background: #070d18;
+  --foreground: #f3f8ff;
+  --card: #0e1929;
+  --card-foreground: var(--foreground);
+  --muted: #23344c;
+  --muted-foreground: #a4b5cb;
+  --border: #2a3c53;
+  --primary: #67e2e5;
+  --primary-foreground: #052127;
+  --ring: #8bf9fc;
+  background-image:
+    radial-gradient(#8ed4ff69 0.6px, transparent 1px),
+    radial-gradient(#c2f4ff47 0.7px, transparent 1px),
+    radial-gradient(#7186b92b 0.8px, transparent 1px),
+    radial-gradient(ellipse at center, #12293e 0%, transparent 72%);
+  background-size:
+    137px 117px,
+    209px 181px,
+    24px 24px,
+    100% 100%;
+  background-position:
+    0 0,
+    60px 75px,
+    center,
+    center;
+}

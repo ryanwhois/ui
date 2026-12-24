@@ -107,6 +107,76 @@ This is an additive library item on the same upstream base as Stage List.
 Run `node --experimental-strip-types --test clock.test.mjs` with Node 22.13+
 for midnight, visibility, invalid-zone and cleanup checks.
 
+## Continuous Canvas
+
+`@ryanwhois/continuous-canvas` 1.0.0 adds a zoomable collection of related
+cards. It uses React 19, Tailwind 4 and the host's shadcn colour tokens.
+The component and layout helper install together. The example artwork and
+data stay outside the distribution. This is an independent implementation
+inspired by Chuanqi Sun's [Continuous UI](https://github.com/chuanqisun/continuous-ui).
+
+With the pinned namespace above, run
+`pnpm dlx shadcn@4.24.1 add @ryanwhois/continuous-canvas`.
+
+```tsx
+import { ContinuousCanvas } from "@/components/ui/continuous-canvas"
+
+export function ReadingMap() {
+  return (
+    <ContinuousCanvas
+      aria-label="Reading map"
+      className="h-[40rem]"
+      heading={<h2>Reading map</h2>}
+      defaultFocusId="light"
+      items={[
+        {
+          id: "light",
+          title: "Light",
+          summary: "Explore how light moves through a lens.",
+          metrics: [{ label: "Reading time", value: 5, unit: "min" }],
+          related: ["colour"],
+          detail: <p>A glass lens bends light at both surfaces.</p>,
+        },
+        {
+          id: "colour",
+          title: "Colour",
+          summary: "Explore how a prism separates wavelengths.",
+          metrics: [{ label: "Reading time", value: 3, unit: "min" }],
+          related: ["light"],
+        },
+      ]}
+    />
+  )
+}
+```
+
+- Give the canvas a height. Use stable, unique string IDs. `related` lists
+  other IDs. Unknown IDs are skipped. Supply square, decorative, noninteractive
+  `artwork` and an optional `category`. Interactive content belongs in `detail`.
+- Hover or Tab to preview a card. Scroll or pinch to zoom and drag to pan.
+  Select a card with a click, tap, Enter or Space. Follow related items,
+  then use Escape or Back to return to the original card. Reset view restores
+  the starting zoom and requests the default preview when it fits.
+- `defaultLayout` accepts `cluster` (default), `orbit`, `grid` or `list`.
+  Grid and list support descending sort by metric. Use unique metric labels
+  per item and consistent units for each label. Bars compare nonnegative
+  values with the largest value for that label in the collection.
+- Cards remain mounted across layout changes. Reduced motion disables movement
+  transitions. Large collections remain pannable and render all cards at once.
+
+### Try the example
+
+Copy [examples](examples) next to the installed `ui` folder, import
+`examples/solar-system.css` after the theme, and render `<SolarSystem />`
+from [solar-system.tsx](examples/solar-system.tsx). The illustration and
+sample data are local. No service or device permissions are needed.
+
+Run `node --experimental-strip-types --test continuous-layout.test.mjs`
+from this directory. In the example, check that changing layouts retains the
+card elements, sorting by radius puts the Sun first, and following Earth to
+Mars and pressing Escape restores Earth. On a narrow touch screen, confirm
+that dragging a list row pans without opening it and pinching changes zoom.
+
 ## Build And Verify
 
 Run from this directory using the fork’s package runner.
@@ -116,7 +186,7 @@ pnpm dlx shadcn@4.24.1 build registry.json --output r
 node verify.mjs
 ```
 
-For an update, increment the changed item’s semantic version and refresh its LF-normalized source hash. Run `node verify.mjs <previous-full-sha>` against a revision that includes the version register. The check rejects an unchanged version for modified source.
+For an update, increment the changed item’s semantic version and refresh its LF-normalized source hash. For a multi-file item, join the sources in registry order with a single NUL byte between files before hashing. Run `node verify.mjs <previous-full-sha>` against a revision that includes the version register. The check rejects an unchanged version for modified source.
 
 Review changes to the component and the generated artifacts together. In a
 fresh shadcn consumer, verify import paths, the production build, keyboard

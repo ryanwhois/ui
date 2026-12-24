@@ -19,9 +19,17 @@ for (const item of items) {
   const entry = entries[item.name]
   assert.match(entry.version, /^\d+\.\d+\.\d+$/)
   assert.equal(entry.file, item.files[0].path)
-  const source = read(entry.file)
-  assert.equal(source, json("r/" + item.name + ".json").files[0].content.replace(/\r\n/g, "\n"))
-  assert.equal(createHash("sha256").update(source).digest("hex"), entry.sha256)
+  const { files } = json("r/" + item.name + ".json")
+  assert.equal(files.length, item.files.length)
+  const sources = item.files.map(({ path, type }, index) => {
+    const source = read(path)
+    assert.equal(files[index].path, path)
+    assert.equal(files[index].type, type)
+    assert.equal(files[index].content.replace(/\r\n/g, "\n"), source, path)
+    return source
+  })
+  // A single source retains its original hash. Include every helper in multi-file items.
+  assert.equal(createHash("sha256").update(sources.join("\0")).digest("hex"), entry.sha256)
   const before = previous[item.name]
   if (before && before.sha256 !== entry.sha256) {
     assert.ok(entry.version.localeCompare(before.version, "en", { numeric: true }) > 0, "Bump " + item.name)
