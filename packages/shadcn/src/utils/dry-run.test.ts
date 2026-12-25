@@ -164,7 +164,7 @@ describe("dryRunComponents", () => {
 
     expect(result.files).toHaveLength(1)
     expect(result.files[0]).toMatchObject({
-      path: "components/ui/button.tsx",
+      path: path.join("components", "ui", "button.tsx"),
       action: "create",
       type: "registry:ui",
     })
@@ -244,7 +244,7 @@ describe("dryRunComponents", () => {
     const result = await dryRunComponents(["button"], config)
 
     expect(result.css).not.toBeNull()
-    expect(result.css!.path).toBe("app/globals.css")
+    expect(result.css!.path).toBe(path.join("app", "globals.css"))
     expect(result.css!.content).toContain("css vars added")
     expect(result.css!.content).toContain("css added")
     expect(result.css!.cssVarsCount).toBe(2)
@@ -561,7 +561,7 @@ export function Button() {
 
       expect(result.files).toHaveLength(1)
       expect(result.files[0]).toMatchObject({
-        path: "src/components/ui/button.tsx",
+        path: path.join("src", "components", "ui", "button.tsx"),
         action: "skip",
       })
       expect(result.files[0].content).toContain(`from "#lib/utils.ts"`)
@@ -644,7 +644,7 @@ export function LoginForm() {
 
     expect(result.files).toHaveLength(1)
     expect(result.files[0]).toMatchObject({
-      path: "src/components/login-form.tsx",
+      path: path.join("src", "components", "login-form.tsx"),
       action: "create",
       type: "registry:component",
     })

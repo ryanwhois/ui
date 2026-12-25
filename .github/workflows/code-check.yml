@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: 22
 
-      - run: node .github/check-registry-changeset.js origin/${{ github.base_ref }}
+      - env:
+          PR_BASE_REF: ${{ github.base_ref }}
+        run: node .github/check-fork-registry-changeset.mjs "origin/$PR_BASE_REF"
 
   lint:
     runs-on: ubuntu-latest

@@ -41,6 +41,7 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
+    turbopackSharedRuntime: false,
     // Rewrite barrel imports to deep imports so a single icon doesn't pull the
     // whole package into the module graph. Next already optimizes lucide-react,
     // @tabler/icons-react, date-fns and lodash-es by default; these are the
@@ -53,7 +54,12 @@ const nextConfig = {
     ],
   },
   outputFileTracingIncludes: {
-    "/*": ["./registry/**/*", "./styles/**/*"],
+    "/*": [
+      "./registry/**/*",
+      "./styles/**/*",
+      "./examples/**/*",
+      "./app/**/examples/**/*",
+    ],
   },
   images: {
     remotePatterns: [
@@ -126,12 +132,13 @@ const nextConfig = {
       },
       // Component redirects (default to base).
       {
-        source: "/docs/components/:name((?!radix|base|aria|form)[^/]+)",
+        source: "/docs/components/:name((?!radix|base|aria|ui-sdk|form)[^/]+)",
         destination: "/docs/components/base/:name",
         permanent: false,
       },
       {
-        source: "/docs/components/:name((?!radix|base|aria|form)[^/]+).md",
+        source:
+          "/docs/components/:name((?!radix|base|aria|ui-sdk|form)[^/]+).md",
         destination: "/docs/components/base/:name.md",
         permanent: false,
       },
