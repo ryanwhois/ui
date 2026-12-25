@@ -31,7 +31,7 @@ function body(
   }
 }
 
-const bodies = [
+export const bodies = [
   body(
     "Earth",
     "Terrestrial",

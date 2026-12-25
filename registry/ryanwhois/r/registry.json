@@ -43,7 +43,7 @@
       "name": "continuous-canvas",
       "type": "registry:ui",
       "title": "Continuous Canvas",
-      "description": "Explore related cards with semantic zoom, focus previews and four animated layouts.",
+      "description": "Explore connected data with semantic zoom, re-centred network neighbourhoods, navigation history and four card layouts.",
       "files": [
         {
           "path": "ui/continuous-canvas.tsx",
@@ -51,6 +51,18 @@
         },
         {
           "path": "ui/continuous-layout.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/network-explorer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/network-layout.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "ui/network-map.ts",
           "type": "registry:ui"
         }
       ]

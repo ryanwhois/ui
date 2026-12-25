@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { NetworkExplorer } from "./network-explorer"
 import { layoutCards, type Frame, type Layout } from "./continuous-layout"
 
 export interface CanvasItem {
@@ -17,11 +18,11 @@ export interface CanvasItem {
 
 export interface ContinuousCanvasProps {
   items: readonly CanvasItem[]
-  /** Noninteractive title or logo above the canvas. */
+  /** Title, logo or dataset selector above the canvas. */
   heading?: React.ReactNode
   "aria-label"?: string
   className?: string
-  defaultLayout?: Layout
+  defaultLayout?: Layout | "network"
   defaultFocusId?: string
 }
 
@@ -127,14 +128,45 @@ const control =
 const group =
   "flex items-center gap-0.5 rounded-lg border border-border bg-card p-1 text-muted-foreground shadow-sm"
 
-export function ContinuousCanvas({
+export function ContinuousCanvas(props: ContinuousCanvasProps) {
+  const { items, defaultLayout } = props
+  const layout = defaultLayout === "network" ? "cluster" : defaultLayout
+  if (
+    items.length &&
+    (defaultLayout === "network" || items.some((item) => item.related?.length))
+  ) {
+    return (
+      <NetworkExplorer
+        {...props}
+        renderCards={(visible, enter, toggle) => (
+          <CardCanvas
+            {...props}
+            defaultLayout={layout}
+            items={visible}
+            enter={enter}
+            toggle={toggle}
+          />
+        )}
+      />
+    )
+  }
+  return <CardCanvas {...props} defaultLayout={layout} />
+}
+
+function CardCanvas({
+  enter,
+  toggle,
   items,
   heading,
   className = "",
   "aria-label": label = "Continuous canvas",
   defaultLayout = "cluster",
   defaultFocusId,
-}: ContinuousCanvasProps) {
+}: ContinuousCanvasProps & {
+  defaultLayout?: Layout
+  enter?: (id: string) => void
+  toggle?: () => void
+}) {
   const surface = React.useRef<HTMLDivElement>(null)
   const back = React.useRef<HTMLButtonElement>(null)
   const origin = React.useRef<HTMLButtonElement | null>(null)
@@ -257,6 +289,11 @@ export function ContinuousCanvas({
         from.y >= r.y &&
         from.y <= r.y + r.height
     )
+    const anchor = target >= 0 ? target : preview
+    if (enter && factor > 1 && camera.zoom * factor >= 3 && anchor >= 0) {
+      enter(ordered[anchor].id)
+      return
+    }
     if (
       camera.zoom >= 2.95 &&
       factor > 1 &&
@@ -454,7 +491,18 @@ export function ContinuousCanvas({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-background px-3 py-3 @3xl:px-7">
         {heading}
-        {controls}
+        <div className="flex items-center gap-2">
+          {toggle && (
+            <button
+              className={control + " border border-border px-3"}
+              type="button"
+              onClick={toggle}
+            >
+              Graph
+            </button>
+          )}
+          {controls}
+        </div>
       </div>
       <div
         ref={surface}
@@ -684,7 +732,6 @@ function CardPreview({
   const large = box.width >= 285 && box.height >= 218
   return (
     <>
-      {" "}
       <span className="flex w-full shrink-0 items-center gap-3">
         {item.artwork && box.width >= 130 && (
           <span

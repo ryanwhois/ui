@@ -17,9 +17,9 @@
       "sha256": "9e933f4544bf047082f965013272247a33c1bc001acc6668b8463c9642307ffa"
     },
     "continuous-canvas": {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "ui/continuous-canvas.tsx",
-      "sha256": "d99c6f266d95e8c610451ae7ac5bfcf23cd1a5e00fe27387f82f40631bad3982"
+      "sha256": "0ca8f3017f9dd010af020ceb22fb7063d879782b8940fc6d0039f78c1e6d38ec"
     }
   }
 }
