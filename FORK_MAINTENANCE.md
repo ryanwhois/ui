@@ -58,6 +58,20 @@ If the fork also has its own commits, `--ff-only` will refuse. **Stop and review
 - Ensure no unintended npm publish, registry deployment, secret access or personal branding changes are inherited into fork workflows.
 - Record the new upstream SHA, sync date, changed interfaces, migration work and consumer compatibility notes in the PR. Never assume the fork's lack of Actions runs is a green validation result.
 
+### Already published registry changes
+
+The registry changeset job recognises the reviewed 0.3.1 import from
+`7d685c2bd1f478c9227ccf762c5724d98d15bbcd`. The fork wrapper requires that
+commit in the PR history and compares the committed registry subtree on both
+sides of the PR with the reviewed trees. Changes outside this exact match run
+the upstream checker. This accounts for a changeset already consumed by
+upstream before the sync.
+
+On another sync, compare the pre-sync and incoming `packages/registry` trees
+and confirm the published version. Update the wrapper pins in the sync PR only
+after reviewing publication and source provenance. Test the matching base and
+head and confirm that a fork edit to the registry still requires a changeset.
+
 ## Keep Interface System Current Without Locking It to the Fork
 
 Inside `interface-system`, inspect a component before adopting new source:
